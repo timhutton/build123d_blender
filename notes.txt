@@ -1,3 +1,5 @@
+From the build123d_blender folder:
+
 To generate the wheels we need for the extension, use Blender's Python:
 
 "C:\Program Files\Blender Foundation\Blender 5.3\5.3\python\bin\python.exe" -m pip wheel build123d py_gearworks  -w .wheels
@@ -11,3 +13,5 @@ Copy the filenames into blender_manifest.toml.
 To build the extension:
 
 "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --command extension build
+
+TODO: make a script for these steps
