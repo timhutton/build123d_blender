@@ -8,7 +8,7 @@ TODO
 
 With the add-on installed in your Blender, you can now run build123d scripts:
 
-```
+```python
 from build123d import *
 
 base = Box(1, 2, 3)
@@ -18,12 +18,11 @@ export_stl(base, "base.stl")
 You can also directly add build123d Parts to the Blender scene:
 
 
-```
+```python
 import bpy
 
 from bl_ext.user_default.build123d_blender import *
 from build123d import *
-
 
 # make a build123d Part
 base = Box(1, 2, 3)
