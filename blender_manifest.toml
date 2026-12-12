@@ -1,0 +1,131 @@
+schema_version = "1.0.0"
+
+# Example of manifest file for a Blender extension
+# Change the values according to your extension
+id = "build123d_blender"
+version = "0.0.1"
+name = "build123d"
+tagline = "Integrate Build123d into Blender"
+maintainer = "Tim Hutton"
+# Supported types: "add-on", "asset-library", "theme"
+type = "add-on"
+
+# # Optional: link to documentation, support (public bug tracker), source files, etc.
+website = "https://github.com/timhutton/build123d_blender"
+support = "https://github.com/timhutton/build123d_blender/issues"
+
+# # Optional: tag list defined by Blender and server, see:
+# # https://docs.blender.org/manual/en/latest/advanced/extensions/tags.html
+# tags = ["Animation", "Sequencer"]
+
+blender_version_min = "4.2.0"
+# # Optional: Blender version that the extension does not support, earlier versions are supported.
+# # This can be omitted and defined later on the extensions platform if an issue is found.
+# blender_version_max = "5.1.0"
+
+# License conforming to https://spdx.org/licenses/ (use "SPDX: prefix)
+# https://docs.blender.org/manual/en/latest/advanced/extensions/licenses.html
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+# # Optional: required by some licenses.
+# copyright = [
+#   "2002-2024 Developer Name",
+#   "1998 Company Name",
+# ]
+
+# # Optional: list of supported platforms. If omitted, the extension will be available in all operating systems.
+# platforms = ["windows-x64", "macos-arm64", "linux-x64"]
+# # Other supported platforms: "windows-arm64", "macos-x64"
+
+# # Optional: bundle 3rd party Python modules.
+# # https://docs.blender.org/manual/en/latest/advanced/extensions/python_wheels.html
+wheels = [
+    ".wheels/anytree-2.13.0-py3-none-any.whl",
+    ".wheels/asttokens-3.0.2-py3-none-any.whl",
+    ".wheels/bd_materials-0.2.6-py3-none-any.whl",
+    ".wheels/build123d-0.14.0-py3-none-any.whl",
+    ".wheels/cadquery_ocp_novtk-8.0.1.1.0-cp313-cp313-win_amd64.whl",
+    ".wheels/cadquery_ocp_proxy-8.0.1.1.0-py3-none-any.whl",
+    ".wheels/certifi-2026.11.20-py3-none-any.whl",
+    ".wheels/charset_normalizer-3.5.3-cp313-cp313-win_amd64.whl",
+    ".wheels/colorama-0.4.6-py2.py3-none-any.whl",
+    ".wheels/dataclasses_json-0.6.7-py3-none-any.whl",
+    ".wheels/deprecated-3.0.1-py3-none-any.whl",
+    ".wheels/executing-2.3.0-py3-none-any.whl",
+    ".wheels/ezdxf-1.4.5-cp313-cp313-win_amd64.whl",
+    ".wheels/fonttools-4.69.1-cp313-cp313-win_amd64.whl",
+    ".wheels/idna-3.22-py3-none-any.whl",
+    ".wheels/ipython-9.19.1-py3-none-any.whl",
+    ".wheels/ipython_pygments_lexers-1.2.0-py3-none-any.whl",
+    ".wheels/jedi-0.20.2-py2.py3-none-any.whl",
+    ".wheels/lib3mf-2.5.0-py3-none-win_amd64.whl",
+    ".wheels/marshmallow-3.26.2-py3-none-any.whl",
+    ".wheels/matplotlib_inline-0.2.2-py3-none-any.whl",
+    ".wheels/mypy_extensions-1.2.0-py3-none-any.whl",
+    ".wheels/numpy-2.5.5-cp313-cp313-win_amd64.whl",
+    ".wheels/ocpsvg-0.7.0-py3-none-any.whl",
+    ".wheels/ocp_gordon-0.3.1-py3-none-any.whl",
+    ".wheels/packaging-26.4-py3-none-any.whl",
+    ".wheels/parso-0.8.8-py2.py3-none-any.whl",
+    ".wheels/pillow-13.0.0-cp313-cp313-win_amd64.whl",
+    ".wheels/platformdirs-4.14.10-py3-none-any.whl",
+    ".wheels/prompt_toolkit-3.0.53-py3-none-any.whl",
+    ".wheels/psutil-7.2.2-cp37-abi3-win_amd64.whl",
+    ".wheels/pure_eval-0.2.4-py3-none-any.whl",
+    ".wheels/pygltflib-1.16.5-py3-none-any.whl",
+    ".wheels/pygments-2.21.0-py3-none-any.whl",
+    ".wheels/pyparsing-3.3.3-py3-none-any.whl",
+    ".wheels/py_gearworks-0.0.25-py3-none-any.whl",
+    ".wheels/requests-2.34.2-py3-none-any.whl",
+    ".wheels/scipy-1.18.1-cp313-cp313-win_amd64.whl",
+    ".wheels/stack_data-0.6.3-py3-none-any.whl",
+    ".wheels/svgelements-1.9.6-py2.py3-none-any.whl",
+    ".wheels/svgpathtools-1.8.0-py2.py3-none-any.whl",
+    ".wheels/svgwrite-1.4.3-py3-none-any.whl",
+    ".wheels/threejs_materials-1.2.5-py3-none-any.whl",
+    ".wheels/traitlets-5.16.1-py3-none-any.whl",
+    ".wheels/trianglesolver-1.2-py3-none-any.whl",
+    ".wheels/typing_extensions-4.16.0-py3-none-any.whl",
+    ".wheels/typing_inspect-0.9.0-py3-none-any.whl",
+    ".wheels/urllib3-2.8.0-py3-none-any.whl",
+    ".wheels/wcwidth-0.9.6-cp310-abi3-win_amd64.whl",
+    ".wheels/webcolors-24.8.0-py3-none-any.whl",
+    ".wheels/wrapt-2.5.2-cp313-cp313-win_amd64.whl",
+]
+
+# # Required when `type = "asset-library"`, not allowed otherwise.
+# # Asset library extensions need `blender_version_min = "5.3.0"` or newer.
+# # https://docs.blender.org/manual/en/latest/advanced/extensions/asset_libraries.html
+# [asset_library]
+# remote_url = "https://example.com/my-assets/"
+
+# # Optional: add-ons can list which resources they will require:
+# # * files (for access of any filesystem operations)
+# # * network (for internet access)
+# # * clipboard (to read and/or write the system clipboard)
+# # * camera (to capture photos and videos)
+# # * microphone (to capture audio)
+# #
+# # If using network, remember to also check `bpy.app.online_access`
+# # https://docs.blender.org/manual/en/latest/advanced/extensions/addons.html#internet-access
+# #
+# # For each permission it is important to also specify the reason why it is required.
+# # Keep this a single short sentence without a period (.) at the end.
+# # For longer explanations use the documentation or detail page.
+#
+# [permissions]
+# network = "Need to sync motion-capture data to server"
+# files = "Import/export FBX from/to disk"
+# clipboard = "Copy and paste bone transforms"
+
+# # Optional: advanced build settings.
+# # https://docs.blender.org/manual/en/latest/advanced/command_line/extension_arguments.html#command-line-args-extension-build
+# [build]
+# # These are the default build excluded patterns.
+# # You only need to edit them if you want different options.
+# paths_exclude_pattern = [
+#   "__pycache__/",
+#   "/.git/",
+#   "/*.zip",
+# ]
