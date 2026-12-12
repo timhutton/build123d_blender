@@ -10,4 +10,4 @@ base.label = "base"
 base.color = (1, 0.5, 0)
 
 # add it to the Blender scene
-part_to_blender(base)
+add_part_to_scene(base)
