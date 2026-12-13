@@ -31,7 +31,7 @@ def remove_object_if_exists(name):
 
 
 def part_to_blender(part, tolerance=0.1, angular_tolerance=0.1):
-    """Convert a build123d Part to a Blender object."""
+    """Convert a build123d Part to a Blender object, overwriting any existing ones with that name."""
     if part.label:
         # parts that have a label are intended to get overwritten each time in Blender (user is told)
         part_name = part.label
@@ -57,13 +57,16 @@ def part_to_blender(part, tolerance=0.1, angular_tolerance=0.1):
 
 
 def add_blender_object_to_scene(obj):
+    """Adds a Blender object to the current scene."""
     bpy.context.collection.objects.link(obj)
 
 
 def add_part_to_scene(part, tolerance=0.1, angular_tolerance=0.1):
+    """Converts a build123d part to a Blender object and adds it to the scene."""
     global user_warned_about_overwrite
     obj = part_to_blender(part, tolerance, angular_tolerance)
     add_blender_object_to_scene(obj)
     if not user_warned_about_overwrite:
         bpy.ops.object.warn_about_overwrite("INVOKE_DEFAULT")
         user_warned_about_overwrite = True
+    return obj
