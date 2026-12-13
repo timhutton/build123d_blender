@@ -51,6 +51,7 @@ def part_to_blender(part, tolerance=0.1, angular_tolerance=0.1):
     if part.color:
         new_material = bpy.data.materials.new(part_name + "_material")
         new_material.diffuse_color = list(part.color)
+        new_material.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = list(part.color)
         obj.data.materials.append(new_material)
         obj.active_material_index = len(obj.data.materials) - 1
     return obj
