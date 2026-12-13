@@ -1,4 +1,4 @@
-A Blender add-on to make build123d usable from Blender scripts. Also adds some helper functions to display meshes.
+A Blender add-on to make build123d usable from Blender scripts.
 
 ## Install:
 
@@ -19,7 +19,7 @@ base = Box(1, 2, 3)
 export_stl(base, "base.stl")
 ```
 
-You can also directly add build123d Parts to the Blender scene:
+You can also directly add build123d parts to the Blender scene:
 
 
 ```python
@@ -36,4 +36,7 @@ box.color = (1, 0.5, 0)
 # add it to the Blender scene
 add_part_to_scene(box)
 ```
+
+Then iterate on your design:
+
 <img width="70%" alt="A screenshot of using build123d in Blender" src="https://github.com/user-attachments/assets/c82fdecf-cc76-481f-bbaa-932b8a3c829d" />
