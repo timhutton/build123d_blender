@@ -15,12 +15,14 @@
     You should have received a copy of the GNU General Public License
     along with build123d_blender. If not, see <http://www.gnu.org/licenses/>."""
 
-from .functions import add_part_to_scene
+import bpy
+
+from .functions import add_part_to_scene, OBJECT_OT_confirm_overwrite
 
 
 def register():
-    pass
+    bpy.utils.register_class(OBJECT_OT_confirm_overwrite)
 
 
 def unregister():
-    pass
+    bpy.utils.unregister_class(OBJECT_OT_confirm_overwrite)

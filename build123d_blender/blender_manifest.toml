@@ -4,7 +4,7 @@ schema_version = "1.0.0"
 # Change the values according to your extension
 id = "build123d_blender"
 version = "0.0.1"
-name = "build123d"
+name = "build123d_blender"
 tagline = "Integrate Build123d into Blender"
 maintainer = "Tim Hutton"
 # Supported types: "add-on", "asset-library", "theme"
