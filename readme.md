@@ -40,3 +40,8 @@ add_part_to_scene(box)
 Then iterate on your design:
 
 <img width="70%" alt="A screenshot of using build123d in Blender" src="https://github.com/user-attachments/assets/c82fdecf-cc76-481f-bbaa-932b8a3c829d" />
+
+## Alternatives:
+
+- Use Visual Studio Code with [OCP CAD Viewer](https://marketplace.visualstudio.com/items?itemName=bernhard-42.ocp-cad-viewer).
+- Use [blendquery](https://github.com/uki-dev/blendquery) with Blender. (no longer active?)
