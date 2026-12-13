@@ -2,7 +2,7 @@ A Blender add-on to make build123d usable from Blender scripts.
 
 ## Install:
 
-- Download [build123d_blender.zip](https://github.com/timhutton/build123d_blender/releases/download/0.0.1/build123d_blender-0.0.1.zip)
+- Download [build123d_blender-0.0.2.zip](https://github.com/timhutton/build123d_blender/releases/download/0.0.2/build123d_blender-0.0.2.zip)
 - Install it in Blender: <b>Edit > Preferences > Add-ons > Install from Disk...</b>
 
 <p align="center"><img width="50%" src="https://github.com/user-attachments/assets/52fdf7bd-826e-4f51-b80f-97332efc3451" /></p>
