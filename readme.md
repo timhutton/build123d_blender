@@ -36,3 +36,4 @@ box.color = (1, 0.5, 0)
 # add it to the Blender scene
 add_part_to_scene(box)
 ```
+<img width="70%" alt="A screenshot of using build123d in Blender" src="https://github.com/user-attachments/assets/c82fdecf-cc76-481f-bbaa-932b8a3c829d" />
