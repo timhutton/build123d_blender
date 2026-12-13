@@ -17,12 +17,24 @@
 
 import bpy
 
-from .functions import add_part_to_scene, OBJECT_OT_confirm_overwrite
+from .functions import add_part_to_scene
+
+
+class warn_about_overwrite(bpy.types.Operator):
+    """Informs the user that future operations will overwrite the Blender objects that have the same name."""
+    bl_idname = "object.warn_about_overwrite"
+    bl_label = "Objects created"
+
+    def execute(self, context):
+        message = "Objects created. Parts with labels will overwrite their named Blender objects each time."
+        self.report({'WARNING'}, message)
+        # (This warning appears in the logs but not reliably in the status bar, not sure why.)
+        return {"FINISHED"}
 
 
 def register():
-    bpy.utils.register_class(OBJECT_OT_confirm_overwrite)
+    bpy.utils.register_class(warn_about_overwrite)
 
 
 def unregister():
-    bpy.utils.unregister_class(OBJECT_OT_confirm_overwrite)
+    bpy.utils.unregister_class(warn_about_overwrite)

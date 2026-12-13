@@ -19,29 +19,7 @@ import bpy
 import build123d
 
 
-user_confirmed_overwrite = False  # has the user been told that objects in the Blender scene will get overwritten?
-
-
-class OBJECT_OT_confirm_overwrite(bpy.types.Operator):
-    """Informs the user that future operations will overwrite the Blender objects that have the same name."""
-    bl_idname = "object.confirm_overwrite"
-    bl_label = "Objects created"
-    bl_options = {"REGISTER", "UNDO"}
-
-    def invoke(self, context, event):
-        return context.window_manager.invoke_confirm(
-            self,
-            event,
-            title="Objects created",
-            message=f"Parts with labels will overwrite their named Blender objects each time.",
-            confirm_text="Confirm",
-            icon="INFO",
-        )
-
-    def execute(self, context):
-        global user_confirmed_overwrite
-        user_confirmed_overwrite = True
-        return {"FINISHED"}
+user_warned_about_overwrite = False  # has the user been told that objects in the Blender scene will get overwritten?
 
 
 def remove_object_if_exists(name):
@@ -83,7 +61,9 @@ def add_blender_object_to_scene(obj):
 
 
 def add_part_to_scene(part, tolerance=0.1, angular_tolerance=0.1):
+    global user_warned_about_overwrite
     obj = part_to_blender(part, tolerance, angular_tolerance)
     add_blender_object_to_scene(obj)
-    if not user_confirmed_overwrite:
-        bpy.ops.object.confirm_overwrite("INVOKE_DEFAULT")
+    if not user_warned_about_overwrite:
+        bpy.ops.object.warn_about_overwrite("INVOKE_DEFAULT")
+        user_warned_about_overwrite = True
