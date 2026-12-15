@@ -62,9 +62,10 @@ def add_blender_object_to_scene(obj):
     bpy.context.collection.objects.link(obj)
 
 
-def add_part_to_scene(part, tolerance=0.1, angular_tolerance=0.1):
+def add_part_to_scene(part, tolerance=0.1, angular_tolerance=0.1, frame=None, transform_only=False):
     """Converts a build123d part to a Blender object and adds it to the scene."""
     global user_warned_about_overwrite
+    assert not frame, "TODO: support animation"
     obj = part_to_blender(part, tolerance, angular_tolerance)
     add_blender_object_to_scene(obj)
     if not user_warned_about_overwrite:
