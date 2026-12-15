@@ -10,7 +10,7 @@ A Blender add-on that packages [build123d](https://build123d.readthedocs.io/en/l
 
 ## Examples:
 
-With the add-on installed you can directly add build123d parts to the Blender scene:
+With the add-on installed, call `add_part_to_scene()` to add build123d parts to the Blender scene:
 
 ```python
 from bl_ext.user_default.build123d_blender import *
