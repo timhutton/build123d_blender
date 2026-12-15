@@ -8,9 +8,9 @@ A Blender add-on that packages [build123d](https://build123d.readthedocs.io/en/l
 <p align="center"><img width="50%" src="https://github.com/user-attachments/assets/52fdf7bd-826e-4f51-b80f-97332efc3451" /></p>
 
 
-## Usage:
+## Examples:
 
-With the add-on installed in your Blender, you can directly add build123d parts to the Blender scene:
+With the add-on installed you can directly add build123d parts to the Blender scene:
 
 ```python
 from bl_ext.user_default.build123d_blender import *
@@ -29,6 +29,52 @@ add_part_to_scene(box)
 Then iterate on your design:
 
 <img width="70%" alt="A screenshot of using build123d in Blender" src="https://github.com/user-attachments/assets/c82fdecf-cc76-481f-bbaa-932b8a3c829d" />
+
+## Animating movement:
+
+To animate objects moving, call `move_part_in_scene()`:
+
+```python
+from bl_ext.user_default.build123d_blender import *
+import bpy
+from build123d import *
+from py_gearworks import *
+
+num_gear_teeth = 12
+num_rack_teeth = 8
+module = 0.2
+height = 0.5
+rack_pitch = module * PI
+gear_data = SpurGear(number_of_teeth=num_gear_teeth, module=module, height=height, profile_shift=0.25)
+rack_data = InvoluteRack(number_of_teeth=num_rack_teeth, module=module, height=height)
+
+rack_data.mesh_to(gear_data, target_dir=LEFT, offset=2)
+
+gear = gear_data.build_part()
+gear.label = "gear"
+gear.color = (1, 0.8, 0)
+
+rack = rack_data.build_part()
+rack.label = "rack"
+rack.color = (0.2, 1, 0.5)
+
+add_part_to_scene(gear)
+add_part_to_scene(rack)
+num_frames = 100
+for frame in range(num_frames):
+    rack_movement = -0.03 * frame
+    gear_rotation_degrees = (360 / num_gear_teeth) * (rack_movement / rack_pitch)
+    rack.position = (0, rack_movement, 0)
+    gear.orientation = (0, 0, -gear_rotation_degrees)
+    move_part_in_scene(gear, frame=frame)
+    move_part_in_scene(rack, frame=frame)
+set_frame_range(0, num_frames-1)
+
+```
+
+https://github.com/user-attachments/assets/edd9d42f-25bc-4280-8f29-eb8e93eada0e
+
+
 
 ## Motivations:
 
