@@ -30,18 +30,7 @@ def remove_object_if_exists(name):
     bpy.data.objects.remove(old_object, do_unlink = True)
 
 
-def part_to_blender(part, tolerance=0.1, angular_tolerance=0.1):
-    """Convert a build123d Part to a Blender object, overwriting any existing ones with that name."""
-    if part.label:
-        # parts that have a label are intended to get overwritten each time in Blender (user is told)
-        part_name = part.label
-        remove_object_if_exists(part_name)
-    else:
-        # unlabelled parts will appear in Blender as part, part.001, part.002 etc.
-        # and will be duplicates if the user runs the script several times
-        # to avoid this, they can label each part
-        part_name = "part"
-
+def part_to_blender_obj(part, part_name, tolerance=0.1, angular_tolerance=0.1):
     raw_verts, triangles = part.tessellate(tolerance=tolerance, angular_tolerance=angular_tolerance)
     verts = [(v.X, v.Y, v.Z) for v in raw_verts]
     mesh_data = bpy.data.meshes.new(part_name + "_mesh")
@@ -57,19 +46,53 @@ def part_to_blender(part, tolerance=0.1, angular_tolerance=0.1):
     return obj
 
 
+def part_to_blender(part, tolerance=0.1, angular_tolerance=0.1):
+    """Convert a build123d Part to a Blender object, overwriting any existing ones with that name."""
+    if part.label:
+        # parts that have a label are intended to get overwritten each time in Blender (user is told)
+        part_name = part.label
+        remove_object_if_exists(part_name)
+    else:
+        # unlabelled parts will appear in Blender as part, part.001, part.002 etc.
+        # and will be duplicates if the user runs the script several times
+        # to avoid this, they can label each part
+        part_name = "part"
+    obj = part_to_blender_obj(part, part_name, tolerance, angular_tolerance)
+    return obj
+
+
 def add_blender_object_to_scene(obj):
     """Adds a Blender object to the current scene."""
     bpy.context.collection.objects.link(obj)
 
 
-def add_part_to_scene(part, tolerance=0.1, angular_tolerance=0.1):
+def add_part_to_scene(part, tolerance=0.1, angular_tolerance=0.1, frame=None):
     """Converts a build123d part to a Blender object and adds it to the scene."""
-    global user_warned_about_overwrite
-    obj = part_to_blender(part, tolerance, angular_tolerance)
-    add_blender_object_to_scene(obj)
-    if not user_warned_about_overwrite:
-        bpy.ops.object.warn_about_overwrite("INVOKE_DEFAULT")
-        user_warned_about_overwrite = True
+    if frame is None:
+        # overwrite any existing if part has a label
+        global user_warned_about_overwrite
+        obj = part_to_blender(part, tolerance, angular_tolerance)
+        add_blender_object_to_scene(obj)
+        if not user_warned_about_overwrite:
+            bpy.ops.object.warn_about_overwrite("INVOKE_DEFAULT")
+            user_warned_about_overwrite = True
+    else:
+        # keyframe visibility to only this frame
+        assert part.label, "Part must have a label."
+        part_label = f"{part.label}_frame{frame:03d}"
+        remove_object_if_exists(part_label)
+        obj = part_to_blender_obj(part, part_label, tolerance, angular_tolerance)
+        add_blender_object_to_scene(obj)
+        obj.hide_viewport = True
+        obj.hide_render = True
+        obj.keyframe_insert(data_path="hide_viewport", frame=frame-1)
+        obj.keyframe_insert(data_path="hide_render", frame=frame-1)
+        obj.keyframe_insert(data_path="hide_viewport", frame=frame+1)
+        obj.keyframe_insert(data_path="hide_render", frame=frame+1)
+        obj.hide_viewport = False
+        obj.hide_render = False
+        obj.keyframe_insert(data_path="hide_viewport", frame=frame)
+        obj.keyframe_insert(data_path="hide_render", frame=frame)
     return obj
 
 
@@ -88,10 +111,6 @@ def move_part_in_scene(part, frame):
     obj.rotation_euler.y = math.radians(part.orientation.Y)
     obj.rotation_euler.z = math.radians(part.orientation.Z)
     obj.keyframe_insert(data_path="rotation_euler", frame=frame)
-
-
-def update_part_in_scene(part, frame):
-    pass
 
 
 def set_frame_range(start_frame, end_frame):
