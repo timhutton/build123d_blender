@@ -7,7 +7,7 @@ from py_gearworks import *
 
 
 def get_part(radius):
-    part = Box(2 + radius, 2 + radius * 1.5, 2) - Sphere(1 + radius)
+    part = Box(2 + radius, 2 + radius * 1.5, 2) - Sphere(1.2 + radius)
     part.label = "box"
     part.color = (1, 0, 0)
     return part
