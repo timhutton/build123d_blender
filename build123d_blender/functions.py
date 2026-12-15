@@ -17,7 +17,7 @@
 
 import bpy
 import build123d
-
+import math
 
 user_warned_about_overwrite = False  # has the user been told that objects in the Blender scene will get overwritten?
 
@@ -62,13 +62,40 @@ def add_blender_object_to_scene(obj):
     bpy.context.collection.objects.link(obj)
 
 
-def add_part_to_scene(part, tolerance=0.1, angular_tolerance=0.1, frame=None, transform_only=False):
+def add_part_to_scene(part, tolerance=0.1, angular_tolerance=0.1):
     """Converts a build123d part to a Blender object and adds it to the scene."""
     global user_warned_about_overwrite
-    assert not frame, "TODO: support animation"
     obj = part_to_blender(part, tolerance, angular_tolerance)
     add_blender_object_to_scene(obj)
     if not user_warned_about_overwrite:
         bpy.ops.object.warn_about_overwrite("INVOKE_DEFAULT")
         user_warned_about_overwrite = True
     return obj
+
+
+def move_part_in_scene(part, frame):
+    """Sets a keyframe on the transform for an existing part."""
+    assert part.label, "Part must have a label."
+    obj = bpy.data.objects.get(part.label)
+    assert obj, f"Part {part.label} not found in scene."
+    obj.location[0] = part.location.position.X
+    obj.location[1] = part.location.position.Y
+    obj.location[2] = part.location.position.Z
+    obj.keyframe_insert(data_path="location", frame=frame, index=0)
+    obj.keyframe_insert(data_path="location", frame=frame, index=1)
+    obj.keyframe_insert(data_path="location", frame=frame, index=2)
+    obj.rotation_euler.x = math.radians(part.orientation.X)
+    obj.rotation_euler.y = math.radians(part.orientation.Y)
+    obj.rotation_euler.z = math.radians(part.orientation.Z)
+    obj.keyframe_insert(data_path="rotation_euler", frame=frame)
+
+
+def update_part_in_scene(part, frame):
+    pass
+
+
+def set_frame_range(start_frame, end_frame):
+    """Set Blender's timeline range."""
+    bpy.context.scene.frame_start = start_frame
+    bpy.context.scene.frame_end = end_frame
+    bpy.context.scene.frame_set(start_frame)

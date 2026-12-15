@@ -24,33 +24,14 @@ rack = rack_data.build_part()
 rack.label = "rack"
 rack.color = (0.2, 1, 0.5)
 
-if False:  # animate using native Blender keyframing
-    gear_obj = add_part_to_scene(gear)
-    rack_obj = add_part_to_scene(rack)
-    gear_obj.animation_data_clear()
-    rack_obj.animation_data_clear()
-
-    num_frames = 100
-    for frame in range(num_frames):
-        rack_movement = -0.03 * frame
-        gear_rotation_radians = (2 * PI / num_gear_teeth) * (rack_movement / rack_pitch)
-        rack_obj.location[1] = rack_movement 
-        rack_obj.keyframe_insert(data_path="location", frame=frame, index=1)
-        gear_obj.rotation_euler.z = -gear_rotation_radians
-        gear_obj.keyframe_insert(data_path="rotation_euler", frame=frame)
-    bpy.context.evaluated_depsgraph_get().update()  # (trigger matrix_world updates after moving objects)
-    bpy.context.scene.frame_start = 0
-    bpy.context.scene.frame_end = num_frames - 1
-    bpy.context.scene.frame_set(0)
-else:
-    num_frames = 100
-    for frame in range(num_frames):
-        rack_movement = -0.03 * frame
-        gear_rotation_degrees = (360 / num_gear_teeth) * (rack_movement / rack_pitch)
-        rack.translate((0, rack_movement, 0))
-        gear.rotate(Axis.Z, gear_rotation_degrees)
-        gear_obj = add_part_to_scene(gear, frame=frame, transform_only=True)
-        rack_obj = add_part_to_scene(rack, frame=frame, transform_only=True)
-    bpy.context.scene.frame_start = 0
-    bpy.context.scene.frame_end = num_frames - 1
-    bpy.context.scene.frame_set(0)
+add_part_to_scene(gear)
+add_part_to_scene(rack)
+num_frames = 100
+for frame in range(num_frames):
+    rack_movement = -0.03 * frame
+    gear_rotation_degrees = (360 / num_gear_teeth) * (rack_movement / rack_pitch)
+    rack.position = (0, rack_movement, 0)
+    gear.orientation = (0, 0, -gear_rotation_degrees)
+    move_part_in_scene(gear, frame=frame)
+    move_part_in_scene(rack, frame=frame)
+set_frame_range(0, num_frames-1)
