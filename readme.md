@@ -113,15 +113,19 @@ def add_part_to_scene(part, tolerance=0.1, angular_tolerance=0.1, frame=None):
     Parameters
     ----------
     part: build123d.Part
-        The part to be added to the scene. The part's .label and .color is used.
+        The part to be added to the scene. The part's .label and .color are
+        used.
     tolerance : float, optional
-        Controls the numbers of faces in the resulting part. See build123d.Part.tessellate().
+        Controls the numbers of faces in the resulting part.
+        See build123d.Part.tessellate().
     angular_tolerance : float, optional
-        Controls the number of faces in curving parts. See build123d.Part.tessellate().
+        Controls the number of faces in curving parts.
+        See build123d.Part.tessellate().
     frame : int, optional
-        If provided, the part is keyframed to only appear in the specified frame, and the part
-        is given the label as eg. box_frame001.
-        If not provided, any existing object in the scene with the same label is overwritten.
+        If provided, the part is keyframed to only appear in the specified
+        frame, and the part is given the label as eg. box_frame001.
+        If not provided, any existing object in the scene with the same label
+        is overwritten.
 
     Returns
     -------
@@ -135,7 +139,7 @@ def move_part_in_scene(part, frame):
     Parameters
     ----------
     part : build123d.Part
-        The part to be moved. Only the part's .label is used.
+        The part to be moved.
     frame : int
         The frame in which the object is to be moved.
 
