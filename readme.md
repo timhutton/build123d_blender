@@ -102,6 +102,8 @@ set_frame_range(0, num_frames-1)
 
 https://github.com/user-attachments/assets/e619bf36-4aa8-481c-8ae7-a66d9046ebaa
 
+See the examples in the [examples/](https://github.com/timhutton/build123d_blender/tree/e3cf5fbfefc0c1b3c9ccce4b0b3947397745f169/examples) folder.
+
 ## Motivations:
 
 Alternatives exist:
