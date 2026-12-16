@@ -2,7 +2,7 @@ A Blender add-on that packages [build123d](https://build123d.readthedocs.io/en/l
 
 ## Install:
 
-- Download [build123d_blender-0.0.2.zip](https://github.com/timhutton/build123d_blender/releases/download/0.0.2/build123d_blender-0.0.2.zip)
+- Download [build123d_blender-0.0.3.zip](https://github.com/timhutton/build123d_blender/releases/download/0.0.3/build123d_blender-0.0.3.zip)
 - Install it in Blender: <b>Edit > Preferences > Add-ons > Install from Disk...</b>
 
 <p align="center"><img width="50%" src="https://github.com/user-attachments/assets/52fdf7bd-826e-4f51-b80f-97332efc3451" /></p>
@@ -10,7 +10,7 @@ A Blender add-on that packages [build123d](https://build123d.readthedocs.io/en/l
 
 ## Examples:
 
-With the add-on installed you can directly add build123d parts to the Blender scene:
+With the add-on installed, call `add_part_to_scene()` to add build123d parts to the Blender scene:
 
 ```python
 from bl_ext.user_default.build123d_blender import *
@@ -30,7 +30,7 @@ Then iterate on your design:
 
 <img width="70%" alt="A screenshot of using build123d in Blender" src="https://github.com/user-attachments/assets/c82fdecf-cc76-481f-bbaa-932b8a3c829d" />
 
-## Animating movement:
+### Animating movement:
 
 To animate objects moving, call `move_part_in_scene()`:
 
@@ -72,9 +72,35 @@ set_frame_range(0, num_frames-1)
 
 ```
 
-https://github.com/user-attachments/assets/edd9d42f-25bc-4280-8f29-eb8e93eada0e
+https://github.com/user-attachments/assets/5f8e2dd7-9be4-4002-acab-8c1edd01fc16
 
+### Animating shape parameters:
 
+By calling `add_part_to_scene()` with a `frame` parameter, the shape of an object can be animated:
+
+```python
+from bl_ext.user_default.build123d_blender import *
+import bpy
+from build123d import *
+from py_gearworks import *
+
+def get_part(radius):
+    part = Box(2 + radius, 2 + radius * 1.5, 2) - Sphere(1.2 + radius)
+    part.label = "box"
+    part.color = (1, 0, 0)
+    return part
+
+start_radius = 1.2
+end_radius = 2
+num_frames = 30
+for frame in range(num_frames):
+    radius = frame * (end_radius - start_radius) / (num_frames - 1)
+    box = get_part(radius)
+    add_part_to_scene(box, frame=frame)
+set_frame_range(0, num_frames-1)
+```
+
+https://github.com/user-attachments/assets/e619bf36-4aa8-481c-8ae7-a66d9046ebaa
 
 ## Motivations:
 
