@@ -67,7 +67,27 @@ def add_blender_object_to_scene(obj):
 
 
 def add_part_to_scene(part, tolerance=0.1, angular_tolerance=0.1, frame=None):
-    """Converts a build123d part to a Blender object and adds it to the scene."""
+    """Converts a build123d part to a Blender object and adds it to the scene.
+
+    Parameters
+    ----------
+    part: build123d.Part
+        The part to be added to the scene. The part's .label and .color is used.
+    tolerance : float, optional
+        Controls the numbers of faces in the resulting part. See build123d.Part.tessellate().
+    angular_tolerance : float, optional
+        Controls the number of faces in curving parts. See build123d.Part.tessellate().
+    frame : int, optional
+        If provided, the part is keyframed to only appear in the specified frame, and the part
+        is given the label as eg. box_frame001.
+        If not provided, any existing object in the scene with the same label is overwritten.
+
+    Returns
+    -------
+    bpy.types.Object
+        A Blender object representing the part.
+    """
+
     if frame is None:
         # overwrite any existing if part has a label
         global user_warned_about_overwrite
@@ -97,7 +117,21 @@ def add_part_to_scene(part, tolerance=0.1, angular_tolerance=0.1, frame=None):
 
 
 def move_part_in_scene(part, frame):
-    """Sets a keyframe on the transform for an existing part."""
+    """Sets a keyframe on the transform for an existing part.
+
+    Parameters
+    ----------
+    part : build123d.Part
+        The part to be moved. Only the part's .label is used.
+    frame : int
+        The frame in which the object is to be moved.
+
+    Notes
+    -----
+    This function sets a keyframe in the specified frame. If some frames do not
+    have keyframes then Blender will interpolate between them.
+    """
+
     assert part.label, "Part must have a label."
     obj = bpy.data.objects.get(part.label)
     assert obj, f"Part {part.label} not found in scene."
@@ -114,7 +148,16 @@ def move_part_in_scene(part, frame):
 
 
 def set_frame_range(start_frame, end_frame):
-    """Set Blender's timeline range."""
+    """Set Blender's timeline range.
+
+    Parameters
+    ----------
+    start_frame : int
+        The index of the first frame.
+    end_frame : int
+        The index of the last frame.
+    """
+
     bpy.context.scene.frame_start = start_frame
     bpy.context.scene.frame_end = end_frame
     bpy.context.scene.frame_set(start_frame)
