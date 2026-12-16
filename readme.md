@@ -48,7 +48,7 @@ rack_pitch = module * PI
 gear_data = SpurGear(number_of_teeth=num_gear_teeth, module=module, height=height, profile_shift=0.25)
 rack_data = InvoluteRack(number_of_teeth=num_rack_teeth, module=module, height=height)
 
-rack_data.mesh_to(gear_data, target_dir=LEFT, offset=2)
+rack_data.mesh_to(gear_data, target_dir=LEFT, offset=2, backlash=0.01)
 
 gear = gear_data.build_part()
 gear.label = "gear"
@@ -66,6 +66,7 @@ for frame in range(num_frames):
     gear_rotation_degrees = (360 / num_gear_teeth) * (rack_movement / rack_pitch)
     rack.position = (0, rack_movement, 0)
     gear.orientation = (0, 0, -gear_rotation_degrees)
+    assert gear.distance(rack) > 0, f"Gear and rack have no clearance in frame {frame}"
     move_part_in_scene(gear, frame=frame)
     move_part_in_scene(rack, frame=frame)
 set_frame_range(0, num_frames-1)
