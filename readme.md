@@ -1,4 +1,4 @@
-A Blender add-on that packages [build123d](https://build123d.readthedocs.io/en/latest/) and renders your design as you iterate on it.
+A Blender add-on that packages [build123d](https://build123d.readthedocs.io/en/latest/) and renders your design as you iterate on it. Animation uses Blender's inbuilt timeline, 
 
 ## Install:
 
