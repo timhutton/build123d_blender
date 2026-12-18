@@ -1,3 +1,9 @@
+bl_info = {
+    "name": "build123d_blender",
+    "blender": (4, 2, 0),
+    "category": "Modeling",
+}
+
 """ Copyright 2026 Tim Hutton
 
     This file is part of build123d_blender.
