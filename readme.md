@@ -2,7 +2,7 @@ A Blender add-on that packages [build123d](https://build123d.readthedocs.io/en/l
 
 ## Install:
 
-- Download [build123d_blender-0.0.4.zip](https://github.com/timhutton/build123d_blender/releases/download/0.0.4/build123d_blender-0.0.4.zip)
+- Download [build123d_blender-0.0.5.zip](https://github.com/timhutton/build123d_blender/releases/download/0.0.5/build123d_blender-0.0.5.zip)
 - Install it in Blender: <b>Edit > Preferences > Add-ons > Install from Disk...</b>
 
 <p align="center"><img width="50%" src="https://github.com/user-attachments/assets/52fdf7bd-826e-4f51-b80f-97332efc3451" /></p>
