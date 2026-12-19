@@ -130,7 +130,7 @@ But there are some limitations:
 - Animation is not very pythonic: it requires extracting all the transforms into flat arrays, instead of moving the objects in nested functions or whatever code structure is suited to your application.
 - Animation isn't very parametric: it doesn't let you animate any of the shape parameters, only the transforms of the output parts.
 - Animation doesn't move the build123d objects, so doesn't naturally support things like testing for collisions during movement of a mechanism
-- Animation adds an unnecessary Assembly structure that needs to know about every part being animated or just shown.
+- An unnecessary Assembly structure that needs to know about every part being animated or just shown.
 - There's no easy way to export the animation for nice rendering.
 
 build123d_blender addresses all these limitations.
