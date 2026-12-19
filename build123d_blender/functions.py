@@ -36,11 +36,16 @@ def error_if_exists(name):
 
 def part_to_blender(part, part_name, tolerance=0.1, angular_tolerance=0.1):
     raw_verts, triangles = part.tessellate(tolerance=tolerance, angular_tolerance=angular_tolerance)
-    verts = [(v.X, v.Y, v.Z) for v in raw_verts]
+    verts = [(v.X - part.location.position.X,  # (verts have part.location baked-in)
+              v.Y - part.location.position.Y,
+              v.Z - part.location.position.Z) for v in raw_verts]
     mesh_data = bpy.data.meshes.new(part_name + "_mesh")
     mesh_data.from_pydata(verts, [], triangles)
     mesh_data.update()
     obj = bpy.data.objects.new(part_name, mesh_data)
+    obj.location[0] = part.location.position.X  # (use part.location as the object's location
+    obj.location[1] = part.location.position.Y  #  so that using part.location for keyframing
+    obj.location[2] = part.location.position.Z  #  works as expected)
     obj.data[gen_string] = True  # set a custom property on the Blender object
     if part.color:
         new_material = bpy.data.materials.new(part_name + "_material")

@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "build123d_blender"
-version = "0.0.4"
+version = "0.0.5"
 name = "build123d_blender"
 tagline = "Integrate Build123d into Blender"
 maintainer = "Tim Hutton"
@@ -48,7 +48,7 @@ wheels = [
     ".wheels/pygltflib-1.16.5-py3-none-any.whl",
     ".wheels/pygments-2.21.0-py3-none-any.whl",
     ".wheels/pyparsing-3.3.4-py3-none-any.whl",
-    ".wheels/py_gearworks-0.0.25-py3-none-any.whl",
+    ".wheels/py_gearworks-0.0.26-py3-none-any.whl",
     ".wheels/requests-2.34.2-py3-none-any.whl",
     ".wheels/scipy-1.18.1-cp313-cp313-win_amd64.whl",
     ".wheels/stack_data-0.6.3-py3-none-any.whl",
