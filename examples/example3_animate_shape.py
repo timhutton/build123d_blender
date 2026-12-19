@@ -16,6 +16,7 @@ def get_part(radius):
 start_radius = 1.2
 end_radius = 2
 
+delete_all_generated_objects()
 num_frames = 30
 for frame in range(num_frames):
     radius = frame * (end_radius - start_radius) / (num_frames - 1)

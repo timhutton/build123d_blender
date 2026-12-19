@@ -11,4 +11,5 @@ box.label = "box"  # (Parts with labels will overwrite their named Blender objec
 box.color = (1, 0.5, 0)
 
 # add it to the Blender scene
+delete_all_generated_objects()
 add_part_to_scene(box)

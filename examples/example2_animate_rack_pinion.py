@@ -24,6 +24,7 @@ rack = rack_data.build_part()
 rack.label = "rack"
 rack.color = (0.2, 1, 0.5)
 
+delete_all_generated_objects()
 add_part_to_scene(gear)
 add_part_to_scene(rack)
 num_frames = 100

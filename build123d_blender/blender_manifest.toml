@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "build123d_blender"
-version = "0.0.3"
+version = "0.0.4"
 name = "build123d_blender"
 tagline = "Integrate Build123d into Blender"
 maintainer = "Tim Hutton"
@@ -17,9 +17,7 @@ wheels = [
     ".wheels/anytree-2.13.0-py3-none-any.whl",
     ".wheels/asttokens-3.0.2-py3-none-any.whl",
     ".wheels/bd_materials-0.2.6-py3-none-any.whl",
-    ".wheels/build123d-0.14.0-py3-none-any.whl",
-    ".wheels/cadquery_ocp_novtk-8.0.1.1.0-cp313-cp313-win_amd64.whl",
-    ".wheels/cadquery_ocp_proxy-8.0.1.1.0-py3-none-any.whl",
+    ".wheels/build123d-0.15.0-py3-none-any.whl",
     ".wheels/certifi-2026.11.20-py3-none-any.whl",
     ".wheels/charset_normalizer-3.5.3-cp313-cp313-win_amd64.whl",
     ".wheels/colorama-0.4.6-py2.py3-none-any.whl",
@@ -36,19 +34,20 @@ wheels = [
     ".wheels/marshmallow-3.26.2-py3-none-any.whl",
     ".wheels/matplotlib_inline-0.2.2-py3-none-any.whl",
     ".wheels/mypy_extensions-1.2.0-py3-none-any.whl",
+    ".wheels/nanocct-8.0.2.2-cp312-abi3-win_amd64.whl",
     ".wheels/numpy-2.5.5-cp313-cp313-win_amd64.whl",
-    ".wheels/ocpsvg-0.7.0-py3-none-any.whl",
-    ".wheels/ocp_gordon-0.3.1-py3-none-any.whl",
+    ".wheels/ocpsvg-0.8.0-py3-none-any.whl",
+    ".wheels/ocp_gordon-0.4.0-py3-none-any.whl",
     ".wheels/packaging-26.4-py3-none-any.whl",
     ".wheels/parso-0.8.8-py2.py3-none-any.whl",
     ".wheels/pillow-13.0.0-cp313-cp313-win_amd64.whl",
-    ".wheels/platformdirs-4.14.10-py3-none-any.whl",
+    ".wheels/platformdirs-4.16.0-py3-none-any.whl",
     ".wheels/prompt_toolkit-3.0.53-py3-none-any.whl",
     ".wheels/psutil-7.2.2-cp37-abi3-win_amd64.whl",
     ".wheels/pure_eval-0.2.4-py3-none-any.whl",
     ".wheels/pygltflib-1.16.5-py3-none-any.whl",
     ".wheels/pygments-2.21.0-py3-none-any.whl",
-    ".wheels/pyparsing-3.3.3-py3-none-any.whl",
+    ".wheels/pyparsing-3.3.4-py3-none-any.whl",
     ".wheels/py_gearworks-0.0.25-py3-none-any.whl",
     ".wheels/requests-2.34.2-py3-none-any.whl",
     ".wheels/scipy-1.18.1-cp313-cp313-win_amd64.whl",
@@ -61,7 +60,7 @@ wheels = [
     ".wheels/trianglesolver-1.2-py3-none-any.whl",
     ".wheels/typing_extensions-4.16.0-py3-none-any.whl",
     ".wheels/typing_inspect-0.9.0-py3-none-any.whl",
-    ".wheels/urllib3-2.8.0-py3-none-any.whl",
+    ".wheels/urllib3-2.8.1-py3-none-any.whl",
     ".wheels/wcwidth-0.9.6-cp310-abi3-win_amd64.whl",
     ".wheels/webcolors-24.8.0-py3-none-any.whl",
     ".wheels/wrapt-2.5.2-cp313-cp313-win_amd64.whl",

@@ -17,12 +17,13 @@
 
 import bpy
 
-from .functions import add_part_to_scene, move_part_in_scene, set_frame_range
+from .functions import add_part_to_scene, delete_all_generated_objects, move_part_in_scene, set_frame_range
 
 
 # API:
 # add_part_to_scene(part)            # adds a part to the scene (overwrites any existing with the same name)
 # add_part_to_scene(part, frame)     # adds a part to the scene (keyframes visibility to only appear in one frame)
+# delete_all_generated_objects       # deletes all the Blender objects that were added to the current scene
 # move_part_in_scene(part, frame)    # sets a transform keyframe (must exist with the same name)
 # set_frame_range(start_frame, end_frame)
 
