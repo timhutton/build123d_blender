@@ -34,7 +34,7 @@ def error_if_exists(name):
     assert bpy.data.objects.get(name) is None, f"Blender object '{name}' would be overwritten."
 
 
-def part_to_blender_obj(part, part_name, tolerance=0.1, angular_tolerance=0.1):
+def part_to_blender(part, part_name, tolerance=0.1, angular_tolerance=0.1):
     raw_verts, triangles = part.tessellate(tolerance=tolerance, angular_tolerance=angular_tolerance)
     verts = [(v.X, v.Y, v.Z) for v in raw_verts]
     mesh_data = bpy.data.meshes.new(part_name + "_mesh")
@@ -48,21 +48,6 @@ def part_to_blender_obj(part, part_name, tolerance=0.1, angular_tolerance=0.1):
         new_material.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = list(part.color)
         obj.data.materials.append(new_material)
         obj.active_material_index = len(obj.data.materials) - 1
-    return obj
-
-
-def part_to_blender(part, tolerance=0.1, angular_tolerance=0.1):
-    """Convert a build123d Part to a Blender object, overwriting any existing ones with that name."""
-    if part.label:
-        # parts that have a label are intended to get overwritten each time in Blender (user is told)
-        part_name = part.label
-        error_if_exists(part_name)
-    else:
-        # unlabelled parts will appear in Blender as part, part.001, part.002 etc.
-        # and will be duplicates if the user runs the script several times
-        # to avoid this, they can label each part
-        part_name = "part"
-    obj = part_to_blender_obj(part, part_name, tolerance, angular_tolerance)
     return obj
 
 
@@ -96,14 +81,21 @@ def add_part_to_scene(part, tolerance=0.1, angular_tolerance=0.1, frame=None):
     """
 
     if frame is None:
-        obj = part_to_blender(part, tolerance, angular_tolerance)
+        if part.label:
+            part_name = part.label
+            error_if_exists(part_name)
+        else:
+            # unlabelled parts will appear in Blender as part, part.001, part.002 etc.
+            # to avoid this, they can label each part
+            part_name = "part"
+        obj = part_to_blender(part, part_name, tolerance, angular_tolerance)
         add_blender_object_to_scene(obj)
     else:
         # keyframe visibility to only this frame
         assert part.label, "Part must have a label."
         part_label = f"{part.label}_frame{frame:03d}"
         error_if_exists(part_label)
-        obj = part_to_blender_obj(part, part_label, tolerance, angular_tolerance)
+        obj = part_to_blender(part, part_label, tolerance, angular_tolerance)
         add_blender_object_to_scene(obj)
         obj.hide_viewport = True
         obj.hide_render = True
