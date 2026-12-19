@@ -24,8 +24,6 @@ Or run this script from inside Blender.
     print(exec_message)
     exit()
 
-dependencies = ["build123d", "py_gearworks"]
-
 if bpy.context.space_data:  # running this script from inside Blender UI
     root = Path(bpy.context.space_data.text.filepath).parent
 else:
@@ -38,7 +36,7 @@ print(f"Clearing folder {wheels_folder}")
 shutil.rmtree(wheels_folder, ignore_errors=True)
 
 # download the wheels we need
-wheels_command = [sys.executable, "-m", "pip", "wheel", *dependencies, "-w", str(wheels_folder)]
+wheels_command = [sys.executable, "-m", "pip", "wheel", "-r", "requirements.txt", "-w", str(wheels_folder)]
 print(f"Collecting dependencies using command: {' '.join(wheels_command)}")
 subprocess.run(wheels_command)
 
