@@ -182,3 +182,5 @@ But there are some limitations:
 - Animation adds an unnecessary Assembly structure that needs to know about every part being animated or just shown.
 - There's no easy way to export the animation for nice rendering.
 
+build123d_blender addresses all these limitations.
+
