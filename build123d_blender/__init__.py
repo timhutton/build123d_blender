@@ -15,10 +15,7 @@
     You should have received a copy of the GNU General Public License
     along with build123d_blender. If not, see <http://www.gnu.org/licenses/>."""
 
-import bpy
-
 from .functions import add_part_to_scene, delete_all_generated_objects, move_part_in_scene, set_frame_range
-
 
 # API:
 # add_part_to_scene(part)            # adds a part to the scene (overwrites any existing with the same name)
@@ -28,21 +25,9 @@ from .functions import add_part_to_scene, delete_all_generated_objects, move_par
 # set_frame_range(start_frame, end_frame)
 
 
-class warn_about_overwrite(bpy.types.Operator):
-    """Informs the user that future operations will overwrite the Blender objects that have the same name."""
-    bl_idname = "object.warn_about_overwrite"
-    bl_label = "Objects created"
-
-    def execute(self, context):
-        message = "Objects created. Parts with labels will overwrite their named Blender objects each time."
-        self.report({'WARNING'}, message)
-        # (This warning appears in the logs but not reliably in the status bar, not sure why.)
-        return {"FINISHED"}
-
-
 def register():
-    bpy.utils.register_class(warn_about_overwrite)
+    pass
 
 
 def unregister():
-    bpy.utils.unregister_class(warn_about_overwrite)
+    pass
