@@ -2,7 +2,7 @@ A Blender add-on that packages [build123d](https://build123d.readthedocs.io/en/l
 
 ## Install:
 
-- Download [build123d_blender-0.0.3.zip](https://github.com/timhutton/build123d_blender/releases/download/0.0.3/build123d_blender-0.0.3.zip)
+- Download [build123d_blender-0.0.4.zip](https://github.com/timhutton/build123d_blender/releases/download/0.0.4/build123d_blender-0.0.4.zip)
 - Install it in Blender: <b>Edit > Preferences > Add-ons > Install from Disk...</b>
 
 <p align="center"><img width="50%" src="https://github.com/user-attachments/assets/52fdf7bd-826e-4f51-b80f-97332efc3451" /></p>
@@ -181,4 +181,6 @@ But there are some limitations:
 - Animation doesn't move the build123d objects, so doesn't naturally support things like testing for collisions during movement of a mechanism
 - Animation adds an unnecessary Assembly structure that needs to know about every part being animated or just shown.
 - There's no easy way to export the animation for nice rendering.
+
+build123d_blender addresses all these limitations.
 
