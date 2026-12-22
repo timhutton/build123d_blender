@@ -14,7 +14,7 @@ from bl_ext.user_default.build123d_blender import *
 
 def add_panel(panel_width=170, vent_lean=30, frame=None):
     """Tutorial example, from https://build123d.readthedocs.io/en/latest/tutorials/placing_features.html """
-    panel_height, thickness = 100, 3
+    panel_height, thickness = 100, 6
     corner_radius = 6
     inset, mount_hole_radius = 8, 2.25
     fan_spacing, fan_hole_spacing, fan_hole_radius = panel_width / 2, 50, 2.2
@@ -45,11 +45,11 @@ def add_panel(panel_width=170, vent_lean=30, frame=None):
 
 
 delete_all_generated_objects()
-num_frames = 30
-panel_width_min = 170
-panel_width_max = 220
-vent_lean_min = -30
-vent_lean_max = 30
+num_frames = 40
+panel_width_min = 140
+panel_width_max = 240
+vent_lean_min = -50
+vent_lean_max = 50
 for frame in range(num_frames):
     panel_width = panel_width_min + (panel_width_max - panel_width_min) * frame / (num_frames - 1)
     vent_lean = vent_lean_min + (vent_lean_max - vent_lean_min) * frame / (num_frames - 1)
